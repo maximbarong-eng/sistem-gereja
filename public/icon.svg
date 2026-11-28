@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Sistem Gereja">
+  <rect width="192" height="192" rx="40" fill="#102a54"/>
+  <path d="M96 34 54 72v76h30v-38h24v38h30V72L96 34Z" fill="#ffffff"/>
+  <path d="M96 22v20M86 32h20" stroke="#e0b45e" stroke-width="8" stroke-linecap="round"/>
+  <rect x="44" y="150" width="104" height="8" rx="4" fill="#e0b45e"/>
+</svg>

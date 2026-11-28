@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f7fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --line: #dfe6ef;
+  --muted: #64748b;
+  --navy: #102a54;
+  --gold: #b8862b;
+}
+
+.dark {
+  --background: #08111f;
+  --foreground: #e8eef7;
+  --surface: #111c2d;
+  --surface-muted: #18273d;
+  --line: #263950;
+  --muted: #94a3b8;
+  --navy: #7aa7e8;
+  --gold: #e0b45e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-card {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.app-input {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Ikon di dalam input membutuhkan ruang kiri lebih besar.
+   `.app-input` memakai shorthand padding, sehingga utilitas `pl-*` Tailwind
+   kalah urutan cascade; aturan dengan spesifisitas lebih tinggi ini memastikan
+   teks/placeholder tidak menimpa ikon pencarian. */
+.app-input.pl-8 {
+  padding-left: 2rem;
+}
+
+.app-input.pl-9 {
+  padding-left: 2.25rem;
+}
+
+.app-input.pl-10 {
+  padding-left: 2.5rem;
+}
+
+.app-input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 18%, transparent);
+}
+
+.app-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.app-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.app-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.app-btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--navy) 88%, #ffffff);
+}
+
+.app-btn-gold {
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.app-btn-ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.app-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.app-skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    color-mix(in srgb, var(--surface-muted) 55%, var(--surface)) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-enter {
+  animation: fade-in-up 0.22s ease-out both;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  background-clip: padding-box;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .letter-print,
+  .letter-print * {
+    visibility: visible !important;
+  }
+
+  .letter-print {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #000000;
+  }
+}

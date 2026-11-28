@@ -1,0 +1,25 @@
+# Dependensi
+node_modules/
+
+# Hasil build
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Rahasia & konfigurasi lokal — jangan pernah di-commit
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Log & sistem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
