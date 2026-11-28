@@ -5,6 +5,18 @@ diisolasi per gereja (`church_id`) dengan **Row Level Security** Supabase, dilen
 autentikasi, peran, autosave offline, ekspor/impor Excel, PDF, QR, PWA, live chat,
 inventaris, warta, laporan, dan audit.
 
+## Akses online
+
+Aplikasi sudah deploy di Vercel:
+**https://sistem-gereja-9x37ouvoc-maximbarong-2868.vercel.app**
+
+- **Bisa dibuka siapa pun tanpa login:** `/g/d-arakletos-ngkuni-asek` — profil gereja,
+  jadwal terbit, dan warta yang sudah diterbitkan.
+- **Wajib login:** dashboard dan semua menu internal (`/members`, `/letters`, `/warta`,
+  `/offerings`, dll.). Halaman publik sengaja tidak menampilkan data jemaat, surat, atau
+  persembahan.
+- Repository: https://github.com/maximbarong-eng/sistem-gereja
+
 ## Modul utama
 
 | Rute | Fungsi |

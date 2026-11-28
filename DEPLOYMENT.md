@@ -33,12 +33,13 @@
 
 ### Auth redirect
 
-Di **Authentication → URL Configuration**:
+Di **Authentication → URL Configuration** (sudah diterapkan untuk deployment ini):
 
-- **Site URL**: `https://<domain-produksi-anda>`
+- **Site URL**: `https://sistem-gereja-9x37ouvoc-maximbarong-2868.vercel.app`
 - **Redirect URLs**:
-  - `https://<domain-produksi-anda>/**`
-  - `https://<domain-preview>.vercel.app/**` (jika memakai preview deployment)
+  - `http://localhost:3000/auth/callback` (tetap dipertahankan untuk pengembangan lokal)
+  - `https://sistem-gereja-9x37ouvoc-maximbarong-2868.vercel.app/**`
+  - Tambahkan `https://<domain-preview>.vercel.app/**` jika memakai preview deployment.
 
 Template email:
 
@@ -92,17 +93,25 @@ Halaman `/daftar` kini membedakan dua kondisi:
   karena akun sudah terverifikasi. Untuk memakai email lain, keluar lewat tombol yang
   tersedia di halaman tersebut.
 
-URL redirect `http://localhost:3000/auth/callback` sudah ditambahkan di Supabase
-Dashboard → Authentication → URL Configuration. Tambahkan URL domain produksi sebelum
-deploy.
+URL redirect `http://localhost:3000/auth/callback` tetap dipertahankan untuk lokal.
+Domain produksi sudah ditambahkan seperti pada bagian **Auth redirect** di atas.
 
 ## 2. Vercel
 
-0. Workspace lokal belum menjadi repository Git. Inisialisasi dan push ke GitHub/
-   GitLab/Bitbucket terlebih dahulu, lalu import repository tersebut di Vercel.
-   File `.gitignore` sudah tersedia dan memastikan `.env.local` tidak ikut ter-upload.
-   Jangan pernah mem-commit kunci Supabase atau kata sandi.
+0. Repository sudah dibuat dan di-push: `https://github.com/maximbarong-eng/sistem-gereja`
+   (public, branch `main`, commit awal `692094a`). File `.gitignore` memastikan
+   `.env.local` tidak ikut ter-upload. Jangan pernah mem-commit kunci Supabase atau kata sandi.
 1. Import project; framework terdeteksi sebagai Next.js 16.
+
+### Deployment aktif
+
+- **URL produksi**: https://sistem-gereja-9x37ouvoc-maximbarong-2868.vercel.app
+- **Repository**: https://github.com/maximbarong-eng/sistem-gereja
+- **Commit**: `692094a` — `Initial commit: sistem gereja multi-tenant`
+- **Environment variables di Vercel**: `NEXT_PUBLIC_SUPABASE_URL` dan
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Production + Preview). `service_role` **tidak** dipakai.
+- **Status verifikasi**: `/g/d-arakletos-ngkuni-asek` terbuka publik tanpa login;
+  `/members` dialihkan ke `/login?next=%2Fmembers`.
 2. Environment variables:
 
    | Nama | Nilai |
@@ -148,7 +157,7 @@ lebih rumit dan perlu dukungan provider untuk proses long-running.
 
 ## 3. Verifikasi setelah deploy
 
-- [ ] `/login` terbuka tanpa login; `/members` dialihkan ke `/login?next=%2Fmembers`.
+- [x] `/login` terbuka tanpa login; `/members` dialihkan ke `/login?next=%2Fmembers` (terverifikasi di URL produksi).
 - [ ] Login berhasil; dashboard menampilkan data gereja aktif sesuai peran.
 - [ ] Semua menu sidebar terbuka sesuai peran; menu Super Admin hanya untuk super admin.
 - [ ] Super admin dapat memindah gereja aktif ke tenant lain dan membuka/mengubah
@@ -162,8 +171,8 @@ lebih rumit dan perlu dukungan provider untuk proses long-running.
 - [ ] Bukti transfer/stempel/tanda tangan tidak bisa diakses tanpa izin.
 - [ ] Live chat menerima pesan realtime di dua tab yang berbeda.
 - [ ] Notifikasi muncul dan bisa ditandai dibaca.
-- [ ] `/g/<slug>` publik menampilkan identitas, jadwal terbit, dan warta published;
-      draf tidak tampil; slug salah menampilkan 404.
+- [x] `/g/d-arakletos-ngkuni-asek` publik menampilkan identitas, jadwal terbit, dan warta
+      published; draf tidak tampil; slug salah menampilkan 404.
 - [ ] Pembatasan login: setelah beberapa kali gagal, tombol login menampilkan pesan tunggu.
 - [ ] `manifest.webmanifest` dan `/sw.js` dapat diakses tanpa login.
 
